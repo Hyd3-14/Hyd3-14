@@ -47,6 +47,12 @@ I often report bugs with reproducible environments, logs, source-level investiga
 - Email: [hyd3.dev@gmail.com](mailto:hyd3.dev@gmail.com)
 - X: [@Cobalt_14](https://x.com/Cobalt_14)
 
+## Support
+
+If my skills, templates, or bug reports saved you time, you can support my open-source work:
+
+[![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/hyd3_14)
+
 ## GitHub Stats
 
 ![GitHub profile details](https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Hyd3-14&theme=gruvbox)
