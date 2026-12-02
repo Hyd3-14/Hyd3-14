@@ -34,8 +34,12 @@ It includes conventions and automation around CI, dependency updates, security c
 I often report bugs with reproducible environments, logs, source-level investigation, and a concrete hypothesis when possible.
 
 - **[Win-CodexBar #455](https://github.com/nesszer/Win-CodexBar/issues/455)** — Reported a Brave cookie-import failure and documentation mismatch around Chromium App-Bound Encryption. **Fixed and merged in [PR #460](https://github.com/nesszer/Win-CodexBar/pull/460)**.
-- **[Orca #18825](https://github.com/stablyai/orca/issues/18825)** — Traced AI Action Recipe submission failures to a hard-coded Enter path that ignored the configured Codex submit key. A fix is under review in **[PR #18996](https://github.com/stablyai/orca/pull/18996)**.
+- **[Orca #18825](https://github.com/stablyai/orca/issues/18825)** — Traced AI Action Recipe submission failures to a hard-coded Enter path that ignored the configured Codex submit key.
 - **[Orca #18670](https://github.com/stablyai/orca/issues/18670)** — Identified `encoding: 'buffer'` passed to `spawnSync()` as the cause of a Windows cookie-import failure before DPAPI decryption. **Closed as completed**: the fix landed in [PR #28225](https://github.com/stablyai/orca/pull/28225), superseding my regression-tested [PR #19298](https://github.com/stablyai/orca/pull/19298).
+- **[OpenFamily #152](https://github.com/NexaFlowFrance/OpenFamily/pull/152)** — Added the complete Japanese localization: UI strings plus a full translation of the installation guide (40 files, +2,315 lines). **Merged** on Nov 22, 2026.
+- **[Orca #46265](https://github.com/stablyai/orca/issues/46265)** — Proposed a first-class entry point for Bots in Orca Mobile (Bots tab / Feed), with screenshots of the current navigation. **Closed as completed**: a dedicated Bots tab (`MobileHomeBotsTab`) was implemented in [PR #48822](https://github.com/stablyai/orca/pull/48822).
+- **[Orca #46227](https://github.com/stablyai/orca/issues/46227)** — Reported that Antigravity bots fail to start because the bot runtime drops standing instructions. **Closed as completed**: fixed in [PR #48305](https://github.com/stablyai/orca/pull/48305) by routing Antigravity chats and bots through `agy acp`.
+- **[Orca #46219](https://github.com/stablyai/orca/issues/46219)** — Reported that a stale empty daemon pid file permanently blocks the terminal daemon (EEXIST in `publishEndpointOwnership`) and silently stops orcad updates. **Closed as completed**: the fix had landed in [PR #39825](https://github.com/stablyai/orca/pull/39825), and the one-time cleanup for already-wedged hosts was confirmed on the issue.
 
 ## Writing
 
