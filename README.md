@@ -4,11 +4,12 @@
 <a href="https://hyd314.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="tantan / Hyd3-14 — Platform, DevEx, and AI infrastructure" width="840"></picture></a>
 <a href="https://github.com/Hyd3-14?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-dark.svg"><img src="assets/work-light.svg" alt="Selected work: skills, repo-template, and eliss" width="840"></picture></a>
 <a href="https://github.com/Hyd3-14?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" alt="Activity: pull requests, merged PRs, issues, and OSS PRs merged into other projects" width="840"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" alt="Weekly activity: public pull requests and issues over the last 12 weeks" width="840"></picture>
 <a href="https://github.com/search?q=author%3AHyd3-14+is%3Apublic&type=issues"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/recent-dark.svg"><img src="assets/recent-light.svg" alt="Recent contributions across GitHub and GitLab" width="840"></picture></a>
 <a href="https://github.com/search?q=author%3AHyd3-14+type%3Apr+is%3Amerged+-user%3AHyd3-14&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-dark.svg"><img src="assets/oss-light.svg" alt="Open source contributions to other projects: merged PRs and issues per repository" width="840"></picture></a>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/focus-dark.svg"><img src="assets/focus-light.svg" alt="Current focus: supply-chain security, developer experience, and AI-assisted development" width="840"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" alt="Tech stack: TypeScript, Go, Python, React, Astro, Supabase, Cloudflare, GitHub Actions, Docker, Typst" width="840"></picture>
-<a href="mailto:tantan@hyd314.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-dark.svg"><img src="assets/contact-light.svg" alt="Contact: tantan@hyd314.com — portfolio at hyd314.com" width="840"></picture></a>
+<p><a href="mailto:tantan@hyd314.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-dark.svg"><img src="assets/contact-light.svg" alt="Contact: tantan@hyd314.com — portfolio at hyd314.com" width="412"></picture></a> <a href="https://zenn.dev/hid3_14"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/writing-dark.svg"><img src="assets/writing-light.svg" alt="Writing: Zenn and Qiita" width="412"></picture></a></p>
 
 Software engineering student interested in **security**, **developer experience**, and **practical web infrastructure**.
 
@@ -28,11 +29,6 @@ I often report bugs with reproducible environments, logs, source-level investiga
 - **[Orca #46219](https://github.com/stablyai/orca/issues/46219)** — Reported that a stale empty daemon pid file permanently blocks the terminal daemon (EEXIST in `publishEndpointOwnership`) and silently stops orcad updates. **Closed as completed**: the fix had landed in [PR #39825](https://github.com/stablyai/orca/pull/39825), and the one-time cleanup for already-wedged hosts was confirmed on the issue.
 
 </details>
-
-## Writing
-
-- [Qiita](https://qiita.com/Hyd3-14)
-- [Zenn](https://zenn.dev/hid3_14)
 
 ## Support
 

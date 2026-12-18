@@ -13,7 +13,7 @@ import sys
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,9 +27,11 @@ EXCLUDE_OWNERS = {"minamirinkan"}
 THEMES = {
     "light": {"bg": "#FFFFFF", "border": "#D6D3D1", "text": "#111111",
               "muted": "#6B7280", "accent": "#B8860B", "chip": "#FAF6E3",
+              "bar": "#E3C565",
               "gh": "#111111", "gl": "#E24329"},
     "dark": {"bg": "#0A0A0A", "border": "#333333", "text": "#FAFAF9",
              "muted": "#A3A3A3", "accent": "#FFD60A", "chip": "#1A1A1A",
+             "bar": "#8A6D00",
              "gh": "#FAFAF9", "gl": "#FC6D26"},
 }
 FONT = "-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
@@ -95,23 +97,25 @@ def truncate(s, max_px, size):
     return s + "…"
 
 
-def svg_open(height):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" '
-            f'height="{height}" viewBox="0 0 {W} {height}" '
+def svg_open(height, width=None):
+    width = width or W
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" '
+            f'height="{height}" viewBox="0 0 {width} {height}" '
             f'font-family="{FONT}">' + font_style())
 
 
-def frame(height, t):
+def frame(height, t, width=None):
     # Sharp corners, a hazard-stripe strip along the bottom edge and an
     # accent corner tick: the edgy part of the design language.
-    return [svg_open(height),
+    width = width or W
+    return [svg_open(height, width),
             '<defs><pattern id="hz" width="12" height="12" '
             'patternTransform="rotate(45)" patternUnits="userSpaceOnUse">'
             f'<rect width="6" height="12" fill="{t["accent"]}"/>'
             '</pattern></defs>',
-            f'<rect x="0.5" y="0.5" width="{W-1}" height="{height-1}" rx="3" '
-            f'fill="{t["bg"]}" stroke="{t["border"]}"/>',
-            f'<rect x="1" y="{height-7}" width="{W-2}" height="6" '
+            f'<rect x="0.5" y="0.5" width="{width-1}" height="{height-1}" '
+            f'rx="3" fill="{t["bg"]}" stroke="{t["border"]}"/>',
+            f'<rect x="1" y="{height-7}" width="{width-2}" height="6" '
             f'fill="url(#hz)" opacity="0.9"/>',
             f'<path d="M1 18 V4 Q1 1 4 1 H18" fill="none" '
             f'stroke="{t["accent"]}" stroke-width="3"/>']
@@ -405,17 +409,87 @@ def tile_focus(profile, t):
     return "\n".join(out)
 
 
+HALF_W = 412
+
+
+def half_label(text, t):
+    return (f'<text x="24" y="34" font-size="11" letter-spacing="2.5" '
+            f'fill="{t["accent"]}" font-family="{MONO}" '
+            f'font-weight="700">// {text}</text>')
+
+
 def tile_contact(profile, t):
-    h = 88
-    out = frame(h, t)
-    out.append(f'<text x="36" y="36" font-size="11.5" letter-spacing="2.5" '
-               f'fill="{t["accent"]}" font-family="{MONO}" '
-               f'font-weight="700">// CONTACT</text>')
-    out.append(f'<text x="36" y="62" font-size="14" fill="{t["text"]}" '
+    h = 118
+    out = frame(h, t, HALF_W)
+    out.append(half_label('CONTACT', t))
+    out.append(f'<text x="24" y="60" font-size="13.5" fill="{t["text"]}" '
                f'font-family="{MONO}">{esc(profile["contact_email"])}</text>')
-    out.append(f'<text x="{W-36}" y="62" font-size="12.5" '
-               f'fill="{t["muted"]}" text-anchor="end">'
-               f'Portfolio: hyd314.com</text>')
+    out.append(f'<text x="24" y="84" font-size="12" '
+               f'fill="{t["muted"]}">Portfolio: hyd314.com</text>')
+    out.append(f'<text x="24" y="102" font-size="12" '
+               f'fill="{t["muted"]}">Japan (JST)</text>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+def tile_writing(profile, t):
+    h = 118
+    out = frame(h, t, HALF_W)
+    out.append(half_label('WRITING', t))
+    out.append(f'<text x="24" y="62" font-size="14" font-weight="700" '
+               f'fill="{t["text"]}">Zenn</text>')
+    out.append(f'<text x="90" y="62" font-size="12" fill="{t["muted"]}" '
+               f'font-family="{MONO}">zenn.dev/hid3_14</text>')
+    out.append(f'<text x="24" y="90" font-size="14" font-weight="700" '
+               f'fill="{t["text"]}">Qiita</text>')
+    out.append(f'<text x="90" y="90" font-size="12" fill="{t["muted"]}" '
+               f'font-family="{MONO}">qiita.com/Hyd3-14</text>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+def github_weekly(token):
+    """Authored public PRs + issues per week for the last 12 weeks."""
+    def total(q):
+        data = fetch_json(
+            "https://api.github.com/search/issues?q="
+            + urllib.parse.quote(q) + "&per_page=1", token)
+        return data["total_count"]
+    today = datetime.now(timezone.utc).date()
+    weeks = []
+    for i in range(11, -1, -1):
+        end = today - timedelta(days=7 * i)
+        start = end - timedelta(days=6)
+        n = total(f"author:{GH_USER} is:public created:{start}..{end}")
+        weeks.append((f"{start.month}/{start.day}", n))
+    return weeks
+
+
+def tile_activity(weeks, t):
+    h = 196
+    base, top = 158, 58
+    maxv = max([v for _, v in weeks] + [1])
+    out = frame(h, t)
+    out.append(section_label('ACTIVITY — PUBLIC PRS + ISSUES, '
+                             'LAST 12 WEEKS', t))
+    bw = 46
+    gap = (W - 72 - bw * len(weeks)) / (len(weeks) - 1)
+    x = 36.0
+    for i, (lab, v) in enumerate(weeks):
+        bh = max(2.0, (base - top) * v / maxv)
+        y = base - bh
+        col = t["accent"] if i == len(weeks) - 1 else t["bar"]
+        out.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{bw}" '
+                   f'height="{bh:.0f}" fill="{col}"/>')
+        out.append(f'<text x="{x + bw / 2:.0f}" y="{y - 6:.0f}" '
+                   f'font-size="11.5" font-weight="700" fill="{t["text"]}" '
+                   f'font-family="{MONO}" text-anchor="middle">{v}</text>')
+        out.append(f'<text x="{x + bw / 2:.0f}" y="{base + 16}" '
+                   f'font-size="10" fill="{t["muted"]}" '
+                   f'font-family="{MONO}" text-anchor="middle">{lab}</text>')
+        x += bw + gap
+    out.append(f'<line x1="36" x2="{W - 36}" y1="{base}" y2="{base}" '
+               f'stroke="{t["border"]}"/>')
     out.append("</svg>")
     return "\n".join(out)
 
@@ -469,6 +543,11 @@ def main():
         gl_items, gl_total = [], 0
     recent = sorted(gh_items + gl_items, key=lambda x: x["sort"],
                     reverse=True)
+    try:
+        weeks = github_weekly(token)
+    except Exception as e:
+        print(f"weekly fetch failed: {e}", file=sys.stderr)
+        weeks = []
     assets = ROOT / "assets"
     assets.mkdir(exist_ok=True)
     builders = {"hero": lambda t: tile_hero(profile, t),
@@ -478,7 +557,10 @@ def main():
                 "oss": lambda t: tile_oss(oss_repos, t),
                 "focus": lambda t: tile_focus(profile, t),
                 "stack": lambda t: tile_stack(profile, t),
-                "contact": lambda t: tile_contact(profile, t)}
+                "contact": lambda t: tile_contact(profile, t),
+                "writing": lambda t: tile_writing(profile, t)}
+    if weeks:
+        builders["activity"] = lambda t: tile_activity(weeks, t)
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     for name, build in builders.items():
         for theme, t in THEMES.items():
