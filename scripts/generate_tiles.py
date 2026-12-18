@@ -33,7 +33,30 @@ THEMES = {
              "gh": "#FAFAF9", "gl": "#FC6D26"},
 }
 FONT = "-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
-MONO = "ui-monospace,'SF Mono',Menlo,Consolas,monospace"
+MONO = "'Space Mono',ui-monospace,Menlo,Consolas,monospace"
+
+
+def font_style():
+    """@font-face with Space Mono (subset WOFF2) embedded as data URIs.
+
+    SVG images in a README cannot load external fonts, so the subset
+    fonts committed under assets/fonts/ are inlined into every tile.
+    Latin + symbols only (~13 KB per weight); CJK falls back to the
+    viewer's system font.
+    """
+    import base64
+    parts = []
+    for weight, name in ((400, "spacemono-regular.woff2"),
+                         (700, "spacemono-bold.woff2")):
+        path = ROOT / "assets" / "fonts" / name
+        if not path.exists():
+            return ""
+        b64 = base64.b64encode(path.read_bytes()).decode()
+        parts.append(
+            "@font-face{font-family:'Space Mono';font-weight:"
+            f"{weight};src:url(data:font/woff2;base64,{b64}) "
+            "format('woff2')}")
+    return "<style>" + "".join(parts) + "</style>"
 W = 840
 
 
@@ -75,7 +98,7 @@ def truncate(s, max_px, size):
 def svg_open(height):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" '
             f'height="{height}" viewBox="0 0 {W} {height}" '
-            f'font-family="{FONT}">')
+            f'font-family="{FONT}">' + font_style())
 
 
 def frame(height, t):
