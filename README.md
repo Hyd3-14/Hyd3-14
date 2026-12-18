@@ -36,7 +36,8 @@ A reusable GitHub repository baseline for personal and small-team projects.
 
 It includes conventions and automation around CI, dependency updates, security checks, labels, Issue Forms, documentation, and AI-agent workflows.
 
-## Open Source Contributions
+<details>
+<summary><strong>Open Source Contributions — details</strong></summary>
 
 I often report bugs with reproducible environments, logs, source-level investigation, and a concrete hypothesis when possible.
 
@@ -48,6 +49,8 @@ I often report bugs with reproducible environments, logs, source-level investiga
 - **[Orca #46227](https://github.com/stablyai/orca/issues/46227)** — Reported that Antigravity bots fail to start because the bot runtime drops standing instructions. **Closed as completed**: fixed in [PR #48305](https://github.com/stablyai/orca/pull/48305) by routing Antigravity chats and bots through `agy acp`.
 - **[Orca #46219](https://github.com/stablyai/orca/issues/46219)** — Reported that a stale empty daemon pid file permanently blocks the terminal daemon (EEXIST in `publishEndpointOwnership`) and silently stops orcad updates. **Closed as completed**: the fix had landed in [PR #39825](https://github.com/stablyai/orca/pull/39825), and the one-time cleanup for already-wedged hosts was confirmed on the issue.
 
+</details>
+
 ## Writing
 
 - [Qiita](https://qiita.com/Hyd3-14)
@@ -56,17 +59,9 @@ I often report bugs with reproducible environments, logs, source-level investiga
 ## Contact
 
 - Email: [hyd3.dev@gmail.com](mailto:hyd3.dev@gmail.com)
-- X: [@Cobalt_14](https://x.com/Cobalt_14)
 
 ## Support
 
 If my skills, templates, or bug reports saved you time, you can support my open-source work:
 
 [![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/hyd3_14)
-
-## GitHub Stats
-
-![GitHub profile details](https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Hyd3-14&theme=gruvbox)
-
-![GitHub stats](https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Hyd3-14&theme=gruvbox)
-![Repositories per language](https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Hyd3-14&theme=gruvbox)
