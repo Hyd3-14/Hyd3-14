@@ -451,7 +451,7 @@ def tile_writing(profile, t):
 def github_weekly(token):
     """Authored public PRs + issues per week for the last 12 weeks."""
     def total(q):
-        data = fetch_json(
+        data, _ = fetch_json(
             "https://api.github.com/search/issues?q="
             + urllib.parse.quote(q) + "&per_page=1", token)
         return data["total_count"]
