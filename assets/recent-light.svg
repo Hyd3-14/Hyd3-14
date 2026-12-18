@@ -4,7 +4,7 @@
 <rect x="1" y="305" width="838" height="6" fill="url(#hz)" opacity="0.9"/>
 <path d="M1 18 V4 Q1 1 4 1 H18" fill="none" stroke="#B8860B" stroke-width="3"/>
 <text x="36" y="40" font-size="13.5" font-weight="700" letter-spacing="2.5" font-family="'Space Mono',ui-monospace,Menlo,Consolas,monospace" fill="#B8860B">// RECENT CONTRIBUTIONS</text>
-<circle cx="44" cy="71" r="5" fill="#1A7F37"/>
+<circle cx="44" cy="71" r="5" fill="#8250DF"/>
 <text x="58" y="76" font-size="12" font-weight="700" fill="#111111">GH</text>
 <text x="88" y="76" font-size="12" fill="#6B7280">PR</text>
 <text x="128" y="76" font-size="14.5" fill="#111111">feat(profile): SVGタイルの自動生成プロトタイプを追加する</text>
