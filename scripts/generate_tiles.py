@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""Generate SVG tiles for the GitHub profile README.
+
+Data sources:
+- GitHub Search API (issues/PRs authored by the user)
+- GitLab public Events API (no token needed for public events)
+Static content (name, tagline, tech stack) lives in data/profile.json.
+Outputs light/dark variants under assets/. Standard library only.
+"""
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+GH_USER = "Hyd3-14"
+GL_USER = "Hyd3-14"
+
+THEMES = {
+    "light": {"bg": "#FFFFFF", "border": "#E3DED4", "text": "#1C1917",
+              "muted": "#6F6A61", "accent": "#D9480F", "chip": "#F5F1EA",
+              "gh": "#1C1917", "gl": "#E24329"},
+    "dark": {"bg": "#1C1917", "border": "#3A352E", "text": "#F5F0E8",
+             "muted": "#A8A29E", "accent": "#FF922B", "chip": "#292524",
+             "gh": "#F5F0E8", "gl": "#FC6D26"},
+}
+FONT = "-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+W = 840
+
+
+def fetch_json(url, token=None):
+    last = None
+    for _ in range(3):
+        req = urllib.request.Request(url,
+                                     headers={"User-Agent": "profile-tiles"})
+        if token:
+            req.add_header("Authorization", f"Bearer {token}")
+        try:
+            with urllib.request.urlopen(req, timeout=30) as res:
+                return json.load(res), dict(res.headers)
+        except Exception as e:
+            last = e
+    raise last
+
+
+def esc(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def text_width(s, size):
+    w = 0.0
+    for ch in s:
+        w += size * (1.0 if ord(ch) > 0x2E7F else 0.55)
+    return w
+
+
+def truncate(s, max_px, size):
+    if text_width(s, size) <= max_px:
+        return s
+    while s and text_width(s + "…", size) > max_px:
+        s = s[:-1]
+    return s + "…"
+
+
+def svg_open(height):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" '
+            f'height="{height}" viewBox="0 0 {W} {height}" '
+            f'font-family="{FONT}">')
+
+
+def frame(height, t):
+    return [svg_open(height),
+            f'<rect x="0.5" y="0.5" width="{W-1}" height="{height-1}" rx="10" '
+            f'fill="{t["bg"]}" stroke="{t["border"]}"/>']
+
+
+def github_items(token):
+    def search(q):
+        url = ("https://api.github.com/search/issues?per_page=30&"
+               "sort=created&order=desc&q=" + urllib.parse.quote(q))
+        data, _ = fetch_json(url, token)
+        return data
+    # is:public is required: with a token, author search also counts
+    # private repositories, which must never appear on a public profile.
+    prs = search(f"author:{GH_USER} type:pr is:public")
+    merged = search(f"author:{GH_USER} type:pr is:merged is:public")
+    issues = search(f"author:{GH_USER} type:issue is:public")
+    items = []
+    for it in prs["items"] + issues["items"]:
+        is_pr = "pull_request" in it
+        merged_at = (it.get("pull_request") or {}).get("merged_at")
+        state = "merged" if merged_at else it["state"]
+        repo = it["repository_url"].rsplit("/", 2)[-2:]
+        items.append({
+            "source": "GitHub", "kind": "PR" if is_pr else "Issue",
+            "title": it["title"], "repo": "/".join(repo), "state": state,
+            "date": it["created_at"][:10], "url": it["html_url"],
+            "sort": it["created_at"],
+        })
+    stats = {"prs": prs["total_count"], "merged": merged["total_count"],
+             "issues": issues["total_count"]}
+    return items, stats
+
+
+def gitlab_items():
+    users, _ = fetch_json(
+        "https://gitlab.com/api/v4/users?username=" + GL_USER)
+    if not users:
+        return [], 0
+    uid = users[0]["id"]
+    events, headers = fetch_json(
+        f"https://gitlab.com/api/v4/users/{uid}/events?per_page=30")
+    total = int(headers.get("X-Total", len(events)))
+    items = []
+    project_cache = {}
+    for ev in events:
+        ttype = ev.get("target_type")
+        # GitLab reports issues as WorkItem in the Events API.
+        if ttype not in ("Issue", "MergeRequest", "WorkItem") \
+                or not ev.get("target_title"):
+            continue
+        pid = ev.get("project_id")
+        if pid not in project_cache:
+            try:
+                proj, _ = fetch_json(f"https://gitlab.com/api/v4/projects/{pid}")
+                project_cache[pid] = proj.get("path_with_namespace", str(pid))
+            except Exception:
+                project_cache[pid] = str(pid)
+        action = (ev.get("action_name") or "").lower()
+        state = ("merged" if "merged" in action else
+                 "closed" if "closed" in action else "open")
+        base = "https://gitlab.com/" + project_cache[pid]
+        iid = ev.get("target_iid")
+        url = (f"{base}/-/merge_requests/{iid}" if ttype == "MergeRequest"
+               else f"{base}/-/work_items/{iid}" if iid else base)
+        items.append({
+            "source": "GitLab", "kind": "MR" if ttype == "MergeRequest" else "Issue",
+            "title": ev["target_title"], "repo": project_cache[pid],
+            "state": state, "date": ev["created_at"][:10],
+            "url": url,
+            "sort": ev["created_at"],
+        })
+    return items, total
+
+
+def tile_hero(profile, t):
+    h = 132
+    out = frame(h, t)
+    out.append(f'<text x="36" y="56" font-size="30" font-weight="700" '
+               f'fill="{t["text"]}">{esc(profile["name"])}'
+               f'<tspan fill="{t["muted"]}" font-size="19" font-weight="400">'
+               f'  @{esc(profile["handle"])}</tspan></text>')
+    tag = truncate(profile["tagline"], W - 72, 14)
+    out.append(f'<text x="36" y="88" font-size="14" fill="{t["muted"]}">'
+               f'{esc(tag)}</text>')
+    out.append(f'<rect x="36" y="104" width="56" height="4" rx="2" '
+               f'fill="{t["accent"]}"/>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+def tile_stats(stats, gl_total, t):
+    h = 118
+    cells = [("Pull Requests", stats["prs"]), ("PRs Merged", stats["merged"]),
+             ("Issues", stats["issues"]), ("GitLab Events", gl_total)]
+    out = frame(h, t)
+    out.append(f'<text x="36" y="36" font-size="13" font-weight="700" '
+               f'fill="{t["accent"]}">ACTIVITY</text>')
+    cw = (W - 72) / 4
+    for i, (label, val) in enumerate(cells):
+        x = 36 + i * cw
+        out.append(f'<text x="{x:.0f}" y="76" font-size="26" font-weight="700" '
+                   f'fill="{t["text"]}">{val}</text>')
+        out.append(f'<text x="{x:.0f}" y="98" font-size="12" '
+                   f'fill="{t["muted"]}">{label}</text>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+STATE_COLOR = {"merged": "#8250DF", "open": "#1A7F37", "closed": "#CF222E"}
+
+
+def tile_recent(items, t):
+    row_h = 34
+    h = 56 + row_h * 5 + 14
+    out = frame(h, t)
+    out.append(f'<text x="36" y="38" font-size="13" font-weight="700" '
+               f'fill="{t["accent"]}">RECENT CONTRIBUTIONS</text>')
+    for i, it in enumerate(items[:5]):
+        y = 56 + i * row_h + 14
+        src_color = t["gh"] if it["source"] == "GitHub" else t["gl"]
+        out.append(f'<circle cx="44" cy="{y-4}" r="5" '
+                   f'fill="{STATE_COLOR.get(it["state"], t["muted"])}"/>')
+        badge = "GH" if it["source"] == "GitHub" else "GL"
+        out.append(f'<text x="58" y="{y}" font-size="11" font-weight="700" '
+                   f'fill="{src_color}">{badge}</text>')
+        out.append(f'<text x="86" y="{y}" font-size="11" '
+                   f'fill="{t["muted"]}">{it["kind"]}</text>')
+        title = truncate(it["title"], 430, 13)
+        out.append(f'<text x="128" y="{y}" font-size="13" '
+                   f'fill="{t["text"]}">{esc(title)}</text>')
+        repo = truncate(it["repo"], 190, 11)
+        out.append(f'<text x="{W-36}" y="{y}" font-size="11" '
+                   f'fill="{t["muted"]}" text-anchor="end">'
+                   f'{esc(repo)} · {it["date"]}</text>')
+    if not items:
+        out.append(f'<text x="36" y="80" font-size="13" '
+                   f'fill="{t["muted"]}">No recent public contributions</text>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+def tile_stack(profile, t):
+    groups = profile["stack"]
+    h = 52 + len(groups) * 40 + 8
+    out = frame(h, t)
+    out.append(f'<text x="36" y="38" font-size="13" font-weight="700" '
+               f'fill="{t["accent"]}">TECH STACK</text>')
+    for i, g in enumerate(groups):
+        y = 52 + i * 40 + 16
+        out.append(f'<text x="36" y="{y}" font-size="12" font-weight="700" '
+                   f'fill="{t["muted"]}">{esc(g["group"])}</text>')
+        x = 150.0
+        for item in g["items"]:
+            wpx = text_width(item, 13) + 28
+            out.append(f'<rect x="{x:.0f}" y="{y-17}" width="{wpx:.0f}" '
+                       f'height="24" rx="12" fill="{t["chip"]}"/>')
+            out.append(f'<circle cx="{x+13:.0f}" cy="{y-5}" r="3.5" '
+                       f'fill="{t["accent"]}"/>')
+            out.append(f'<text x="{x+21:.0f}" y="{y}" font-size="13" '
+                       f'fill="{t["text"]}">{esc(item)}</text>')
+            x += wpx + 10
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+def main():
+    profile = json.loads((ROOT / "data/profile.json").read_text())
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    gh_items, stats = github_items(token)
+    try:
+        gl_items, gl_total = gitlab_items()
+    except Exception as e:
+        print(f"gitlab fetch failed: {e}", file=sys.stderr)
+        gl_items, gl_total = [], 0
+    recent = sorted(gh_items + gl_items, key=lambda x: x["sort"],
+                    reverse=True)
+    assets = ROOT / "assets"
+    assets.mkdir(exist_ok=True)
+    builders = {"hero": lambda t: tile_hero(profile, t),
+                "stats": lambda t: tile_stats(stats, gl_total, t),
+                "recent": lambda t: tile_recent(recent, t),
+                "stack": lambda t: tile_stack(profile, t)}
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    for name, build in builders.items():
+        for theme, t in THEMES.items():
+            svg = build(t)
+            ET.fromstring(svg)
+            (assets / f"{name}-{theme}.svg").write_text(svg + "\n")
+            print(f"wrote assets/{name}-{theme}.svg")
+    print(f"recent items: {len(recent)} (as of {stamp})")
+
+
+if __name__ == "__main__":
+    main()

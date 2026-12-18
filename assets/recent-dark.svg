@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="240" viewBox="0 0 840 240" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="839" height="239" rx="10" fill="#1C1917" stroke="#3A352E"/>
+<text x="36" y="38" font-size="13" font-weight="700" fill="#FF922B">RECENT CONTRIBUTIONS</text>
+<circle cx="44" cy="66" r="5" fill="#1A7F37"/>
+<text x="58" y="70" font-size="11" font-weight="700" fill="#F5F0E8">GH</text>
+<text x="86" y="70" font-size="11" fill="#A8A29E">PR</text>
+<text x="128" y="70" font-size="13" fill="#F5F0E8">feat(repo-issue-create): 汎用Issue起票ラッパーSkillを追加する</text>
+<text x="804" y="70" font-size="11" fill="#A8A29E" text-anchor="end">Hyd3-14/skills · 2026-12-17</text>
+<circle cx="44" cy="100" r="5" fill="#1A7F37"/>
+<text x="58" y="104" font-size="11" font-weight="700" fill="#F5F0E8">GH</text>
+<text x="86" y="104" font-size="11" fill="#A8A29E">PR</text>
+<text x="128" y="104" font-size="13" fill="#F5F0E8">feat(ci): PR・Issueテンプレ検査CIを追加する</text>
+<text x="804" y="104" font-size="11" fill="#A8A29E" text-anchor="end">Hyd3-14/repo-template · 2026-12-17</text>
+<circle cx="44" cy="134" r="5" fill="#1A7F37"/>
+<text x="58" y="138" font-size="11" font-weight="700" fill="#F5F0E8">GH</text>
+<text x="86" y="138" font-size="11" fill="#A8A29E">PR</text>
+<text x="128" y="138" font-size="13" fill="#F5F0E8">feat(issue): Feature フォームの項目を cram-core と共通のセッ…</text>
+<text x="804" y="138" font-size="11" fill="#A8A29E" text-anchor="end">Hyd3-14/repo-template · 2026-12-17</text>
+<circle cx="44" cy="168" r="5" fill="#1A7F37"/>
+<text x="58" y="172" font-size="11" font-weight="700" fill="#F5F0E8">GH</text>
+<text x="86" y="172" font-size="11" fill="#A8A29E">Issue</text>
+<text x="128" y="172" font-size="13" fill="#F5F0E8">PR・Issueテンプレ検査CIをbaselineへ追加する</text>
+<text x="804" y="172" font-size="11" fill="#A8A29E" text-anchor="end">Hyd3-14/repo-template · 2026-12-17</text>
+<circle cx="44" cy="202" r="5" fill="#1A7F37"/>
+<text x="58" y="206" font-size="11" font-weight="700" fill="#FC6D26">GL</text>
+<text x="86" y="206" font-size="11" fill="#A8A29E">Issue</text>
+<text x="128" y="206" font-size="13" fill="#F5F0E8">Distribute the browser (WASM) build as a versioned artifact…</text>
+<text x="804" y="206" font-size="11" fill="#A8A29E" text-anchor="end">severin-lemaignan/retex · 2026-12-17</text>
+</svg>

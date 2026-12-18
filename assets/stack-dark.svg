@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="220" viewBox="0 0 840 220" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="839" height="219" rx="10" fill="#1C1917" stroke="#3A352E"/>
+<text x="36" y="38" font-size="13" font-weight="700" fill="#FF922B">TECH STACK</text>
+<text x="36" y="68" font-size="12" font-weight="700" fill="#A8A29E">Languages</text>
+<rect x="150" y="51" width="100" height="24" rx="12" fill="#292524"/>
+<circle cx="163" cy="63" r="3.5" fill="#FF922B"/>
+<text x="171" y="68" font-size="13" fill="#F5F0E8">TypeScript</text>
+<rect x="260" y="51" width="42" height="24" rx="12" fill="#292524"/>
+<circle cx="272" cy="63" r="3.5" fill="#FF922B"/>
+<text x="280" y="68" font-size="13" fill="#F5F0E8">Go</text>
+<rect x="312" y="51" width="71" height="24" rx="12" fill="#292524"/>
+<circle cx="325" cy="63" r="3.5" fill="#FF922B"/>
+<text x="333" y="68" font-size="13" fill="#F5F0E8">Python</text>
+<text x="36" y="108" font-size="12" font-weight="700" fill="#A8A29E">Web</text>
+<rect x="150" y="91" width="64" height="24" rx="12" fill="#292524"/>
+<circle cx="163" cy="103" r="3.5" fill="#FF922B"/>
+<text x="171" y="108" font-size="13" fill="#F5F0E8">React</text>
+<rect x="224" y="91" width="64" height="24" rx="12" fill="#292524"/>
+<circle cx="237" cy="103" r="3.5" fill="#FF922B"/>
+<text x="245" y="108" font-size="13" fill="#F5F0E8">Astro</text>
+<rect x="298" y="91" width="85" height="24" rx="12" fill="#292524"/>
+<circle cx="310" cy="103" r="3.5" fill="#FF922B"/>
+<text x="318" y="108" font-size="13" fill="#F5F0E8">Supabase</text>
+<text x="36" y="148" font-size="12" font-weight="700" fill="#A8A29E">Infra</text>
+<rect x="150" y="131" width="100" height="24" rx="12" fill="#292524"/>
+<circle cx="163" cy="143" r="3.5" fill="#FF922B"/>
+<text x="171" y="148" font-size="13" fill="#F5F0E8">Cloudflare</text>
+<rect x="260" y="131" width="128" height="24" rx="12" fill="#292524"/>
+<circle cx="272" cy="143" r="3.5" fill="#FF922B"/>
+<text x="280" y="148" font-size="13" fill="#F5F0E8">GitHub Actions</text>
+<rect x="398" y="131" width="71" height="24" rx="12" fill="#292524"/>
+<circle cx="411" cy="143" r="3.5" fill="#FF922B"/>
+<text x="419" y="148" font-size="13" fill="#F5F0E8">Docker</text>
+<text x="36" y="188" font-size="12" font-weight="700" fill="#A8A29E">Tools</text>
+<rect x="150" y="171" width="64" height="24" rx="12" fill="#292524"/>
+<circle cx="163" cy="183" r="3.5" fill="#FF922B"/>
+<text x="171" y="188" font-size="13" fill="#F5F0E8">Typst</text>
+<rect x="224" y="171" width="49" height="24" rx="12" fill="#292524"/>
+<circle cx="237" cy="183" r="3.5" fill="#FF922B"/>
+<text x="245" y="188" font-size="13" fill="#F5F0E8">Git</text>
+<rect x="283" y="171" width="64" height="24" rx="12" fill="#292524"/>
+<circle cx="296" cy="183" r="3.5" fill="#FF922B"/>
+<text x="304" y="188" font-size="13" fill="#F5F0E8">Linux</text>
+</svg>
