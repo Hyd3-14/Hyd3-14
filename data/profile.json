@@ -1,1 +1,64 @@
-{"handle":"Hyd3-14","name":"tantan","roles":"Platform / DevEx / AI infrastructure","site":"https://hyd314.com","stack":[{"group":"Languages","items":["TypeScript","Go","Python"]},{"group":"Web","items":["React","Astro","Supabase"]},{"group":"Infra","items":["Cloudflare","GitHub Actions","Docker"]},{"group":"Tools","items":["Typst","Git","Linux"]}],"tagline":"Building software that is easier to develop, review, and operate safely."}
+{
+  "handle": "Hyd3-14",
+  "name": "tantan",
+  "roles": "Platform / DevEx / AI infrastructure",
+  "site": "https://hyd314.com",
+  "stack": [
+    {
+      "group": "Languages",
+      "items": [
+        "TypeScript",
+        "Go",
+        "Python"
+      ]
+    },
+    {
+      "group": "Web",
+      "items": [
+        "React",
+        "Astro",
+        "Supabase"
+      ]
+    },
+    {
+      "group": "Infra",
+      "items": [
+        "Cloudflare",
+        "GitHub Actions",
+        "Docker"
+      ]
+    },
+    {
+      "group": "Tools",
+      "items": [
+        "Typst",
+        "Git",
+        "Linux"
+      ]
+    }
+  ],
+  "tagline": "Building software that is easier to develop, review, and operate safely.",
+  "works": [
+    {
+      "name": "skills",
+      "desc": "Reusable skill collection for coding agents: PR writing, verification, and review workflows.",
+      "meta": "Markdown / Agent Skills"
+    },
+    {
+      "name": "repo-template",
+      "desc": "Repository template with BDD-style issue forms, PR conventions, and CI checks built in.",
+      "meta": "GitHub Actions / Template"
+    },
+    {
+      "name": "eliss",
+      "desc": "Git-backed review platform for Typst documents. Stage 1 (in-browser review) complete.",
+      "meta": "TypeScript / Typst"
+    }
+  ],
+  "focus": [
+    "Software supply-chain security — Go vulnerability analysis with govulncheck",
+    "Developer experience — review workflows and repository infrastructure",
+    "AI-assisted development — agent skills, harnesses, and automation"
+  ],
+  "contact_email": "tantan@hyd314.com"
+}

@@ -367,6 +367,59 @@ def tile_oss(repos, t):
     return "\n".join(out)
 
 
+def tile_work(profile, t):
+    rows = profile["works"]
+    rh = 56
+    h = 56 + rh * len(rows) + 14
+    out = frame(h, t)
+    out.append(section_label('SELECTED WORK', t))
+    for i, w_ in enumerate(rows):
+        y = 56 + i * rh
+        out.append(f'<text x="36" y="{y+18}" font-size="15" '
+                   f'font-weight="700" fill="{t["text"]}">'
+                   f'{esc(w_["name"])}</text>')
+        out.append(f'<text x="36" y="{y+38}" font-size="12.5" '
+                   f'fill="{t["muted"]}">{esc(w_["desc"])}</text>')
+        out.append(f'<text x="{W-36}" y="{y+18}" font-size="11" '
+                   f'fill="{t["muted"]}" font-family="{MONO}" '
+                   f'text-anchor="end">{esc(w_["meta"])}</text>')
+        if i < len(rows) - 1:
+            out.append(f'<line x1="36" x2="{W-36}" y1="{y+rh-6}" '
+                       f'y2="{y+rh-6}" stroke="{t["border"]}"/>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+def tile_focus(profile, t):
+    lines = profile["focus"]
+    h = 64 + 24 * len(lines) + 16
+    out = frame(h, t)
+    out.append(section_label('CURRENT FOCUS', t))
+    for i, ln in enumerate(lines):
+        y = 70 + i * 24
+        out.append(f'<circle cx="42" cy="{y-4}" r="3.5" '
+                   f'fill="{t["accent"]}"/>')
+        out.append(f'<text x="56" y="{y}" font-size="13.5" '
+                   f'fill="{t["text"]}">{esc(ln)}</text>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+def tile_contact(profile, t):
+    h = 88
+    out = frame(h, t)
+    out.append(f'<text x="36" y="36" font-size="11.5" letter-spacing="2.5" '
+               f'fill="{t["accent"]}" font-family="{MONO}" '
+               f'font-weight="700">// CONTACT</text>')
+    out.append(f'<text x="36" y="62" font-size="14" fill="{t["text"]}" '
+               f'font-family="{MONO}">{esc(profile["contact_email"])}</text>')
+    out.append(f'<text x="{W-36}" y="62" font-size="12.5" '
+               f'fill="{t["muted"]}" text-anchor="end">'
+               f'Portfolio: hyd314.com</text>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+
 def tile_stack(profile, t):
     groups = profile["stack"]
     h = 56 + len(groups) * 44 + 8
@@ -419,10 +472,13 @@ def main():
     assets = ROOT / "assets"
     assets.mkdir(exist_ok=True)
     builders = {"hero": lambda t: tile_hero(profile, t),
+                "work": lambda t: tile_work(profile, t),
                 "stats": lambda t: tile_stats(stats, oss_merged, private, t),
                 "recent": lambda t: tile_recent(recent, t),
                 "oss": lambda t: tile_oss(oss_repos, t),
-                "stack": lambda t: tile_stack(profile, t)}
+                "focus": lambda t: tile_focus(profile, t),
+                "stack": lambda t: tile_stack(profile, t),
+                "contact": lambda t: tile_contact(profile, t)}
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     for name, build in builders.items():
         for theme, t in THEMES.items():
