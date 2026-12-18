@@ -1,12 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="210" viewBox="0 0 840 210" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
-<rect x="0.5" y="0.5" width="839" height="209" rx="10" fill="#FFFFFF" stroke="#E3DED4"/>
-<text x="36" y="40" font-size="14" font-weight="700" fill="#D9480F">ACTIVITY</text>
-<text x="36" y="92" font-size="30" font-weight="700" fill="#1C1917">98</text>
-<text x="36" y="116" font-size="13" fill="#6F6A61">Pull Requests</text>
-<text x="420" y="92" font-size="30" font-weight="700" fill="#1C1917">77</text>
-<text x="420" y="116" font-size="13" fill="#6F6A61">PRs Merged</text>
-<text x="36" y="168" font-size="30" font-weight="700" fill="#1C1917">69</text>
-<text x="36" y="192" font-size="13" fill="#6F6A61">Issues</text>
-<text x="420" y="168" font-size="30" font-weight="700" fill="#1C1917">1</text>
-<text x="420" y="192" font-size="13" fill="#6F6A61">OSS PRs Merged (others' repos)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="246" viewBox="0 0 840 246" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<defs><pattern id="hz" width="12" height="12" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="6" height="12" fill="#B8860B"/></pattern></defs>
+<rect x="0.5" y="0.5" width="839" height="245" rx="3" fill="#FFFFFF" stroke="#D6D3D1"/>
+<rect x="1" y="239" width="838" height="6" fill="url(#hz)" opacity="0.9"/>
+<path d="M1 18 V4 Q1 1 4 1 H18" fill="none" stroke="#B8860B" stroke-width="3"/>
+<text x="36" y="40" font-size="13.5" font-weight="700" letter-spacing="2.5" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#B8860B">// PUBLIC ACTIVITY</text>
+<text x="36" y="92" font-size="30" font-weight="700" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#111111">98</text>
+<text x="36" y="116" font-size="13" fill="#6B7280">Pull Requests</text>
+<text x="420" y="92" font-size="30" font-weight="700" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#111111">77</text>
+<text x="420" y="116" font-size="13" fill="#6B7280">PRs Merged</text>
+<text x="36" y="168" font-size="30" font-weight="700" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#111111">69</text>
+<text x="36" y="192" font-size="13" fill="#6B7280">Issues</text>
+<text x="420" y="168" font-size="30" font-weight="700" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#111111">1</text>
+<text x="420" y="192" font-size="13" fill="#6B7280">OSS PRs Merged (others' repos)</text>
+<line x1="36" y1="206" x2="804" y2="206" stroke="#D6D3D1"/>
+<text x="36" y="230" font-size="13.5" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#6B7280">+ PRIVATE (content hidden): 1,361 PRs · 1,205 Issues</text>
 </svg>

@@ -25,14 +25,15 @@ GL_USER = "Hyd3-14"
 EXCLUDE_OWNERS = {"minamirinkan"}
 
 THEMES = {
-    "light": {"bg": "#FFFFFF", "border": "#E3DED4", "text": "#1C1917",
-              "muted": "#6F6A61", "accent": "#D9480F", "chip": "#F5F1EA",
-              "gh": "#1C1917", "gl": "#E24329"},
-    "dark": {"bg": "#1C1917", "border": "#3A352E", "text": "#F5F0E8",
-             "muted": "#A8A29E", "accent": "#FF922B", "chip": "#292524",
-             "gh": "#F5F0E8", "gl": "#FC6D26"},
+    "light": {"bg": "#FFFFFF", "border": "#D6D3D1", "text": "#111111",
+              "muted": "#6B7280", "accent": "#B8860B", "chip": "#FAF6E3",
+              "gh": "#111111", "gl": "#E24329"},
+    "dark": {"bg": "#0A0A0A", "border": "#333333", "text": "#FAFAF9",
+             "muted": "#A3A3A3", "accent": "#FFD60A", "chip": "#1A1A1A",
+             "gh": "#FAFAF9", "gl": "#FC6D26"},
 }
 FONT = "-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+MONO = "ui-monospace,'SF Mono',Menlo,Consolas,monospace"
 W = 840
 
 
@@ -78,9 +79,25 @@ def svg_open(height):
 
 
 def frame(height, t):
+    # Sharp corners, a hazard-stripe strip along the bottom edge and an
+    # accent corner tick: the edgy part of the design language.
     return [svg_open(height),
-            f'<rect x="0.5" y="0.5" width="{W-1}" height="{height-1}" rx="10" '
-            f'fill="{t["bg"]}" stroke="{t["border"]}"/>']
+            '<defs><pattern id="hz" width="12" height="12" '
+            'patternTransform="rotate(45)" patternUnits="userSpaceOnUse">'
+            f'<rect width="6" height="12" fill="{t["accent"]}"/>'
+            '</pattern></defs>',
+            f'<rect x="0.5" y="0.5" width="{W-1}" height="{height-1}" rx="3" '
+            f'fill="{t["bg"]}" stroke="{t["border"]}"/>',
+            f'<rect x="1" y="{height-7}" width="{W-2}" height="6" '
+            f'fill="url(#hz)" opacity="0.9"/>',
+            f'<path d="M1 18 V4 Q1 1 4 1 H18" fill="none" '
+            f'stroke="{t["accent"]}" stroke-width="3"/>']
+
+
+def section_label(text, t):
+    return (f'<text x="36" y="40" font-size="13.5" font-weight="700" '
+            f'letter-spacing="2.5" font-family="{MONO}" '
+            f'fill="{t["accent"]}">// {text}</text>')
 
 
 def github_items(token):
@@ -207,33 +224,57 @@ def tile_hero(profile, t):
                f'fill="{t["text"]}">{esc(profile["name"])}'
                f'<tspan fill="{t["muted"]}" font-size="20" font-weight="400">'
                f'  @{esc(profile["handle"])}</tspan></text>')
-    out.append(f'<text x="36" y="92" font-size="16" font-weight="700" '
-               f'fill="{t["accent"]}">{esc(profile["roles"])}</text>')
+    out.append(f'<text x="36" y="92" font-size="15" font-weight="700" '
+               f'letter-spacing="1.5" font-family="{MONO}" '
+               f'fill="{t["accent"]}">{esc(profile["roles"].upper())}</text>')
     tag = truncate(profile["tagline"], W - 72, 15)
     out.append(f'<text x="36" y="120" font-size="15" fill="{t["muted"]}">'
                f'{esc(tag)}</text>')
-    out.append(f'<rect x="36" y="134" width="56" height="4" rx="2" '
+    out.append(f'<rect x="36" y="132" width="72" height="5" '
                f'fill="{t["accent"]}"/>')
     out.append("</svg>")
     return "\n".join(out)
 
 
-def tile_stats(stats, oss_merged, t):
-    h = 210
+def github_private_counts(token):
+    """Counts only (never titles) of authored items in private repos.
+
+    Needs a token that can see the user's private repositories. Used
+    solely for total_count; item bodies are never requested (per_page=1)
+    and never rendered.
+    """
+    def total(q):
+        url = ("https://api.github.com/search/issues?per_page=1&q="
+               + urllib.parse.quote(q))
+        data, _ = fetch_json(url, token)
+        return data["total_count"]
+    return {"prs": total(f"author:{GH_USER} type:pr is:private"),
+            "issues": total(f"author:{GH_USER} type:issue is:private")}
+
+
+def tile_stats(stats, oss_merged, private, t):
+    h = 210 + (36 if private else 0)
     cells = [("Pull Requests", stats["prs"]), ("PRs Merged", stats["merged"]),
              ("Issues", stats["issues"]),
              ("OSS PRs Merged (others' repos)", oss_merged)]
     out = frame(h, t)
-    out.append(f'<text x="36" y="40" font-size="14" font-weight="700" '
-               f'fill="{t["accent"]}">ACTIVITY</text>')
+    out.append(section_label('PUBLIC ACTIVITY', t))
     cw = (W - 72) / 2
     for i, (label, val) in enumerate(cells):
         x = 36 + (i % 2) * cw
         y = 92 + (i // 2) * 76
         out.append(f'<text x="{x:.0f}" y="{y}" font-size="30" font-weight="700" '
-                   f'fill="{t["text"]}">{val}</text>')
+                   f'font-family="{MONO}" fill="{t["text"]}">{val}</text>')
         out.append(f'<text x="{x:.0f}" y="{y+24}" font-size="13" '
                    f'fill="{t["muted"]}">{label}</text>')
+    if private:
+        out.append(f'<line x1="36" y1="206" x2="{W-36}" y2="206" '
+                   f'stroke="{t["border"]}"/>')
+        out.append(f'<text x="36" y="230" font-size="13.5" '
+                   f'font-family="{MONO}" fill="{t["muted"]}">'
+                   f'+ PRIVATE (content hidden): '
+                   f'{private["prs"]:,} PRs · {private["issues"]:,} Issues'
+                   f'</text>')
     out.append("</svg>")
     return "\n".join(out)
 
@@ -245,8 +286,7 @@ def tile_recent(items, t):
     row_h = 48
     h = 60 + row_h * 5 + 12
     out = frame(h, t)
-    out.append(f'<text x="36" y="40" font-size="14" font-weight="700" '
-               f'fill="{t["accent"]}">RECENT CONTRIBUTIONS</text>')
+    out.append(section_label('RECENT CONTRIBUTIONS', t))
     for i, it in enumerate(items[:5]):
         y = 60 + i * row_h + 16
         src_color = t["gh"] if it["source"] == "GitHub" else t["gl"]
@@ -275,8 +315,7 @@ def tile_oss(repos, t):
     rows = repos[:5]
     h = 60 + row_h * max(len(rows), 1) + 12
     out = frame(h, t)
-    out.append(f'<text x="36" y="40" font-size="14" font-weight="700" '
-               f'fill="{t["accent"]}">OPEN SOURCE CONTRIBUTIONS</text>')
+    out.append(section_label('OPEN SOURCE CONTRIBUTIONS', t))
     for i, r in enumerate(rows):
         y = 60 + i * row_h + 16
         out.append(f'<text x="36" y="{y}" font-size="15" font-weight="700" '
@@ -309,8 +348,7 @@ def tile_stack(profile, t):
     groups = profile["stack"]
     h = 56 + len(groups) * 44 + 8
     out = frame(h, t)
-    out.append(f'<text x="36" y="40" font-size="14" font-weight="700" '
-               f'fill="{t["accent"]}">TECH STACK</text>')
+    out.append(section_label('TECH STACK', t))
     for i, g in enumerate(groups):
         y = 56 + i * 44 + 16
         out.append(f'<text x="36" y="{y}" font-size="13" font-weight="700" '
@@ -319,7 +357,7 @@ def tile_stack(profile, t):
         for item in g["items"]:
             wpx = text_width(item, 14) + 30
             out.append(f'<rect x="{x:.0f}" y="{y-18}" width="{wpx:.0f}" '
-                       f'height="26" rx="13" fill="{t["chip"]}"/>')
+                       f'height="26" rx="2" fill="{t["chip"]}"/>')
             out.append(f'<circle cx="{x+13:.0f}" cy="{y-5}" r="3.5" '
                        f'fill="{t["accent"]}"/>')
             out.append(f'<text x="{x+21:.0f}" y="{y}" font-size="14" '
@@ -334,6 +372,17 @@ def main():
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     gh_items, stats = github_items(token)
     oss_repos, oss_merged = github_oss(token)
+    private = None
+    pat = os.environ.get("PROFILE_PAT")
+    if pat:
+        try:
+            private = github_private_counts(pat)
+        except Exception as e:
+            print(f"private counts failed: {e}", file=sys.stderr)
+    if private is None:
+        fallback = ROOT / "data/private_counts.json"
+        if fallback.exists():
+            private = json.loads(fallback.read_text())
     try:
         gl_items, gl_total = gitlab_items()
     except Exception as e:
@@ -344,7 +393,7 @@ def main():
     assets = ROOT / "assets"
     assets.mkdir(exist_ok=True)
     builders = {"hero": lambda t: tile_hero(profile, t),
-                "stats": lambda t: tile_stats(stats, oss_merged, t),
+                "stats": lambda t: tile_stats(stats, oss_merged, private, t),
                 "recent": lambda t: tile_recent(recent, t),
                 "oss": lambda t: tile_oss(oss_repos, t),
                 "stack": lambda t: tile_stack(profile, t)}

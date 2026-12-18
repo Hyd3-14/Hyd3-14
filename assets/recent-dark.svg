@@ -1,29 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="312" viewBox="0 0 840 312" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
-<rect x="0.5" y="0.5" width="839" height="311" rx="10" fill="#1C1917" stroke="#3A352E"/>
-<text x="36" y="40" font-size="14" font-weight="700" fill="#FF922B">RECENT CONTRIBUTIONS</text>
+<defs><pattern id="hz" width="12" height="12" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="6" height="12" fill="#FFD60A"/></pattern></defs>
+<rect x="0.5" y="0.5" width="839" height="311" rx="3" fill="#0A0A0A" stroke="#333333"/>
+<rect x="1" y="305" width="838" height="6" fill="url(#hz)" opacity="0.9"/>
+<path d="M1 18 V4 Q1 1 4 1 H18" fill="none" stroke="#FFD60A" stroke-width="3"/>
+<text x="36" y="40" font-size="13.5" font-weight="700" letter-spacing="2.5" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#FFD60A">// RECENT CONTRIBUTIONS</text>
 <circle cx="44" cy="71" r="5" fill="#1A7F37"/>
-<text x="58" y="76" font-size="12" font-weight="700" fill="#F5F0E8">GH</text>
-<text x="88" y="76" font-size="12" fill="#A8A29E">PR</text>
-<text x="128" y="76" font-size="14.5" fill="#F5F0E8">feat(profile): SVGタイルの自動生成プロトタイプを追加する</text>
-<text x="128" y="96" font-size="12" fill="#A8A29E">Hyd3-14/Hyd3-14 · 2026-12-18</text>
+<text x="58" y="76" font-size="12" font-weight="700" fill="#FAFAF9">GH</text>
+<text x="88" y="76" font-size="12" fill="#A3A3A3">PR</text>
+<text x="128" y="76" font-size="14.5" fill="#FAFAF9">feat(profile): SVGタイルの自動生成プロトタイプを追加する</text>
+<text x="128" y="96" font-size="12" fill="#A3A3A3">Hyd3-14/Hyd3-14 · 2026-12-18</text>
 <circle cx="44" cy="119" r="5" fill="#1A7F37"/>
-<text x="58" y="124" font-size="12" font-weight="700" fill="#F5F0E8">GH</text>
-<text x="88" y="124" font-size="12" fill="#A8A29E">PR</text>
-<text x="128" y="124" font-size="14.5" fill="#F5F0E8">feat(repo-issue-create): 汎用Issue起票ラッパーSkillを追加する</text>
-<text x="128" y="144" font-size="12" fill="#A8A29E">Hyd3-14/skills · 2026-12-17</text>
+<text x="58" y="124" font-size="12" font-weight="700" fill="#FAFAF9">GH</text>
+<text x="88" y="124" font-size="12" fill="#A3A3A3">PR</text>
+<text x="128" y="124" font-size="14.5" fill="#FAFAF9">feat(repo-issue-create): 汎用Issue起票ラッパーSkillを追加する</text>
+<text x="128" y="144" font-size="12" fill="#A3A3A3">Hyd3-14/skills · 2026-12-17</text>
 <circle cx="44" cy="167" r="5" fill="#1A7F37"/>
-<text x="58" y="172" font-size="12" font-weight="700" fill="#F5F0E8">GH</text>
-<text x="88" y="172" font-size="12" fill="#A8A29E">PR</text>
-<text x="128" y="172" font-size="14.5" fill="#F5F0E8">feat(ci): PR・Issueテンプレ検査CIを追加する</text>
-<text x="128" y="192" font-size="12" fill="#A8A29E">Hyd3-14/repo-template · 2026-12-17</text>
+<text x="58" y="172" font-size="12" font-weight="700" fill="#FAFAF9">GH</text>
+<text x="88" y="172" font-size="12" fill="#A3A3A3">PR</text>
+<text x="128" y="172" font-size="14.5" fill="#FAFAF9">feat(ci): PR・Issueテンプレ検査CIを追加する</text>
+<text x="128" y="192" font-size="12" fill="#A3A3A3">Hyd3-14/repo-template · 2026-12-17</text>
 <circle cx="44" cy="215" r="5" fill="#1A7F37"/>
-<text x="58" y="220" font-size="12" font-weight="700" fill="#F5F0E8">GH</text>
-<text x="88" y="220" font-size="12" fill="#A8A29E">PR</text>
-<text x="128" y="220" font-size="14.5" fill="#F5F0E8">feat(issue): Feature フォームの項目を cram-core と共通のセットへ揃える</text>
-<text x="128" y="240" font-size="12" fill="#A8A29E">Hyd3-14/repo-template · 2026-12-17</text>
+<text x="58" y="220" font-size="12" font-weight="700" fill="#FAFAF9">GH</text>
+<text x="88" y="220" font-size="12" fill="#A3A3A3">PR</text>
+<text x="128" y="220" font-size="14.5" fill="#FAFAF9">feat(issue): Feature フォームの項目を cram-core と共通のセットへ揃える</text>
+<text x="128" y="240" font-size="12" fill="#A3A3A3">Hyd3-14/repo-template · 2026-12-17</text>
 <circle cx="44" cy="263" r="5" fill="#1A7F37"/>
-<text x="58" y="268" font-size="12" font-weight="700" fill="#F5F0E8">GH</text>
-<text x="88" y="268" font-size="12" fill="#A8A29E">Issue</text>
-<text x="128" y="268" font-size="14.5" fill="#F5F0E8">PR・Issueテンプレ検査CIをbaselineへ追加する</text>
-<text x="128" y="288" font-size="12" fill="#A8A29E">Hyd3-14/repo-template · 2026-12-17</text>
+<text x="58" y="268" font-size="12" font-weight="700" fill="#FAFAF9">GH</text>
+<text x="88" y="268" font-size="12" fill="#A3A3A3">Issue</text>
+<text x="128" y="268" font-size="14.5" fill="#FAFAF9">PR・Issueテンプレ検査CIをbaselineへ追加する</text>
+<text x="128" y="288" font-size="12" fill="#A3A3A3">Hyd3-14/repo-template · 2026-12-17</text>
 </svg>

@@ -1,29 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="312" viewBox="0 0 840 312" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
-<rect x="0.5" y="0.5" width="839" height="311" rx="10" fill="#1C1917" stroke="#3A352E"/>
-<text x="36" y="40" font-size="14" font-weight="700" fill="#FF922B">OPEN SOURCE CONTRIBUTIONS</text>
-<text x="36" y="76" font-size="15" font-weight="700" fill="#F5F0E8">NexaFlowFrance/OpenFamily</text>
-<text x="804" y="76" font-size="12.5" fill="#A8A29E" text-anchor="end">1 PRs merged</text>
+<defs><pattern id="hz" width="12" height="12" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="6" height="12" fill="#FFD60A"/></pattern></defs>
+<rect x="0.5" y="0.5" width="839" height="311" rx="3" fill="#0A0A0A" stroke="#333333"/>
+<rect x="1" y="305" width="838" height="6" fill="url(#hz)" opacity="0.9"/>
+<path d="M1 18 V4 Q1 1 4 1 H18" fill="none" stroke="#FFD60A" stroke-width="3"/>
+<text x="36" y="40" font-size="13.5" font-weight="700" letter-spacing="2.5" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#FFD60A">// OPEN SOURCE CONTRIBUTIONS</text>
+<text x="36" y="76" font-size="15" font-weight="700" fill="#FAFAF9">NexaFlowFrance/OpenFamily</text>
+<text x="804" y="76" font-size="12.5" fill="#A3A3A3" text-anchor="end">1 PRs merged</text>
 <circle cx="41" cy="91" r="4" fill="#8250DF"/>
-<text x="54" y="96" font-size="13" fill="#A8A29E">PR: feat(i18n): add Japanese translations</text>
-<text x="804" y="96" font-size="12" fill="#A8A29E" text-anchor="end">2026-11-21</text>
-<text x="36" y="124" font-size="15" font-weight="700" fill="#F5F0E8">stablyai/orca</text>
-<text x="804" y="124" font-size="12.5" fill="#A8A29E" text-anchor="end">13 issues</text>
+<text x="54" y="96" font-size="13" fill="#A3A3A3">PR: feat(i18n): add Japanese translations</text>
+<text x="804" y="96" font-size="12" fill="#A3A3A3" text-anchor="end">2026-11-21</text>
+<text x="36" y="124" font-size="15" font-weight="700" fill="#FAFAF9">stablyai/orca</text>
+<text x="804" y="124" font-size="12.5" fill="#A3A3A3" text-anchor="end">13 issues</text>
 <circle cx="41" cy="139" r="4" fill="#1A7F37"/>
-<text x="54" y="144" font-size="13" fill="#A8A29E">Issue: [Feature]: Show Antigravity Gemini reset countdown in the status bar footer</text>
-<text x="804" y="144" font-size="12" fill="#A8A29E" text-anchor="end">2026-11-25</text>
-<text x="36" y="172" font-size="15" font-weight="700" fill="#F5F0E8">ovis-sh/ovis</text>
-<text x="804" y="172" font-size="12.5" fill="#A8A29E" text-anchor="end">5 issues</text>
+<text x="54" y="144" font-size="13" fill="#A3A3A3">Issue: [Feature]: Show Antigravity Gemini reset countdown in the status bar footer</text>
+<text x="804" y="144" font-size="12" fill="#A3A3A3" text-anchor="end">2026-11-25</text>
+<text x="36" y="172" font-size="15" font-weight="700" fill="#FAFAF9">ovis-sh/ovis</text>
+<text x="804" y="172" font-size="12.5" fill="#A3A3A3" text-anchor="end">5 issues</text>
 <circle cx="41" cy="187" r="4" fill="#CF222E"/>
-<text x="54" y="192" font-size="13" fill="#A8A29E">Issue: Image preview: the top-right buttons sit under the title bar area and only their botto…</text>
-<text x="804" y="192" font-size="12" fill="#A8A29E" text-anchor="end">2026-10-26</text>
-<text x="36" y="220" font-size="15" font-weight="700" fill="#F5F0E8">nesszer/Win-CodexBar</text>
-<text x="804" y="220" font-size="12.5" fill="#A8A29E" text-anchor="end">3 issues</text>
+<text x="54" y="192" font-size="13" fill="#A3A3A3">Issue: Image preview: the top-right buttons sit under the title bar area and only their botto…</text>
+<text x="804" y="192" font-size="12" fill="#A3A3A3" text-anchor="end">2026-10-26</text>
+<text x="36" y="220" font-size="15" font-weight="700" fill="#FAFAF9">nesszer/Win-CodexBar</text>
+<text x="804" y="220" font-size="12.5" fill="#A3A3A3" text-anchor="end">3 issues</text>
 <circle cx="41" cy="235" r="4" fill="#CF222E"/>
-<text x="54" y="240" font-size="13" fill="#A8A29E">Issue: [Bug]: Console (PowerShell) window flashes briefly every ~5 minutes from Antigravity p…</text>
-<text x="804" y="240" font-size="12" fill="#A8A29E" text-anchor="end">2026-11-25</text>
-<text x="36" y="268" font-size="15" font-weight="700" fill="#F5F0E8">MaryCache/tsuzuri</text>
-<text x="804" y="268" font-size="12.5" fill="#A8A29E" text-anchor="end">2 issues</text>
+<text x="54" y="240" font-size="13" fill="#A3A3A3">Issue: [Bug]: Console (PowerShell) window flashes briefly every ~5 minutes from Antigravity p…</text>
+<text x="804" y="240" font-size="12" fill="#A3A3A3" text-anchor="end">2026-11-25</text>
+<text x="36" y="268" font-size="15" font-weight="700" fill="#FAFAF9">MaryCache/tsuzuri</text>
+<text x="804" y="268" font-size="12.5" fill="#A3A3A3" text-anchor="end">2 issues</text>
 <circle cx="41" cy="283" r="4" fill="#CF222E"/>
-<text x="54" y="288" font-size="13" fill="#A8A29E">Issue: LaTeX の原稿を扱うための書き出しの相談（コメント行を囲まずに書き出したい）</text>
-<text x="804" y="288" font-size="12" fill="#A8A29E" text-anchor="end">2026-11-25</text>
+<text x="54" y="288" font-size="13" fill="#A3A3A3">Issue: LaTeX の原稿を扱うための書き出しの相談（コメント行を囲まずに書き出したい）</text>
+<text x="804" y="288" font-size="12" fill="#A3A3A3" text-anchor="end">2026-11-25</text>
 </svg>

@@ -19,6 +19,10 @@ jobs:
       - name: Generate tiles
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional: classic PAT that can see private repos, used only
+          # to count private PRs/Issues (totals). When unset, the counts
+          # committed in data/private_counts.json are used instead.
+          PROFILE_PAT: ${{ secrets.PROFILE_PAT }}
         run: python3 scripts/generate_tiles.py
       - name: Commit if changed
         run: |
