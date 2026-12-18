@@ -400,12 +400,15 @@ def main():
     if pat:
         try:
             private = github_private_counts(pat)
+            print(f"private counts source: api ({private['prs']} prs, "
+                  f"{private['issues']} issues)")
         except Exception as e:
             print(f"private counts failed: {e}", file=sys.stderr)
     if private is None:
         fallback = ROOT / "data/private_counts.json"
         if fallback.exists():
             private = json.loads(fallback.read_text())
+            print("private counts source: json-fallback")
     try:
         gl_items, gl_total = gitlab_items()
     except Exception as e:
