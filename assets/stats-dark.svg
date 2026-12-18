@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="118" viewBox="0 0 840 118" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
-<rect x="0.5" y="0.5" width="839" height="117" rx="10" fill="#1C1917" stroke="#3A352E"/>
-<text x="36" y="36" font-size="13" font-weight="700" fill="#FF922B">ACTIVITY</text>
-<text x="36" y="76" font-size="26" font-weight="700" fill="#F5F0E8">97</text>
-<text x="36" y="98" font-size="12" fill="#A8A29E">Pull Requests</text>
-<text x="228" y="76" font-size="26" font-weight="700" fill="#F5F0E8">77</text>
-<text x="228" y="98" font-size="12" fill="#A8A29E">PRs Merged</text>
-<text x="420" y="76" font-size="26" font-weight="700" fill="#F5F0E8">69</text>
-<text x="420" y="98" font-size="12" fill="#A8A29E">Issues</text>
-<text x="612" y="76" font-size="26" font-weight="700" fill="#F5F0E8">2</text>
-<text x="612" y="98" font-size="12" fill="#A8A29E">GitLab Events</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="210" viewBox="0 0 840 210" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="839" height="209" rx="10" fill="#1C1917" stroke="#3A352E"/>
+<text x="36" y="40" font-size="14" font-weight="700" fill="#FF922B">ACTIVITY</text>
+<text x="36" y="92" font-size="30" font-weight="700" fill="#F5F0E8">98</text>
+<text x="36" y="116" font-size="13" fill="#A8A29E">Pull Requests</text>
+<text x="420" y="92" font-size="30" font-weight="700" fill="#F5F0E8">77</text>
+<text x="420" y="116" font-size="13" fill="#A8A29E">PRs Merged</text>
+<text x="36" y="168" font-size="30" font-weight="700" fill="#F5F0E8">69</text>
+<text x="36" y="192" font-size="13" fill="#A8A29E">Issues</text>
+<text x="420" y="168" font-size="30" font-weight="700" fill="#F5F0E8">1</text>
+<text x="420" y="192" font-size="13" fill="#A8A29E">OSS PRs Merged (others' repos)</text>
 </svg>

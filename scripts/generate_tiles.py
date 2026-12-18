@@ -19,6 +19,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GH_USER = "Hyd3-14"
 GL_USER = "Hyd3-14"
+# Public but not open source: work-related orgs whose items must not be
+# amplified on the profile (titles stay out of every tile; the aggregate
+# counts in ACTIVITY are numbers only and stay).
+EXCLUDE_OWNERS = {"minamirinkan"}
 
 THEMES = {
     "light": {"bg": "#FFFFFF", "border": "#E3DED4", "text": "#1C1917",
@@ -96,6 +100,8 @@ def github_items(token):
         merged_at = (it.get("pull_request") or {}).get("merged_at")
         state = "merged" if merged_at else it["state"]
         repo = it["repository_url"].rsplit("/", 2)[-2:]
+        if repo[0] in EXCLUDE_OWNERS:
+            continue
         items.append({
             "source": "GitHub", "kind": "PR" if is_pr else "Issue",
             "title": it["title"], "repo": "/".join(repo), "state": state,
@@ -105,6 +111,52 @@ def github_items(token):
     stats = {"prs": prs["total_count"], "merged": merged["total_count"],
              "issues": issues["total_count"]}
     return items, stats
+
+
+def github_oss(token):
+    """Contributions to repositories owned by other people/orgs.
+
+    Grouped per repository: merged PRs first, then issues (the user's
+    bug reports often land as fixes by maintainers). -user: keeps own
+    repos out; is:public keeps private work (e.g. team projects) out.
+    """
+    def search(q, per_page):
+        url = ("https://api.github.com/search/issues?per_page="
+               f"{per_page}&sort=created&order=desc&q="
+               + urllib.parse.quote(q))
+        data, _ = fetch_json(url, token)
+        return data
+    prs = search(f"author:{GH_USER} type:pr is:merged is:public "
+                 f"-user:{GH_USER}", 100)
+    issues = search(f"author:{GH_USER} type:issue is:public "
+                    f"-user:{GH_USER}", 100)
+    repos = {}
+    for it in prs["items"] + issues["items"]:
+        parts = it["repository_url"].rsplit("/", 2)[-2:]
+        if parts[0] in EXCLUDE_OWNERS:
+            continue
+        repo = "/".join(parts)
+        r = repos.setdefault(repo, {"repo": repo, "prs": 0, "issues": 0,
+                                    "latest": None})
+        if "pull_request" in it:
+            r["prs"] += 1
+            kind = "PR"
+        else:
+            r["issues"] += 1
+            kind = "Issue"
+        if r["latest"] is None or it["created_at"] > r["latest"]["sort"]:
+            merged_at = (it.get("pull_request") or {}).get("merged_at")
+            r["latest"] = {
+                "kind": kind, "title": it["title"],
+                "state": "merged" if merged_at else it["state"],
+                "date": it["created_at"][:10], "sort": it["created_at"]}
+    ranked = sorted(repos.values(),
+                    key=lambda r: (r["prs"] > 0, r["prs"] + r["issues"],
+                                   r["latest"]["sort"]),
+                    reverse=True)
+    # Count after exclusions, from the grouped items themselves: the
+    # search total_count would include excluded owners.
+    return ranked, sum(r["prs"] for r in ranked)
 
 
 def gitlab_items():
@@ -149,34 +201,38 @@ def gitlab_items():
 
 
 def tile_hero(profile, t):
-    h = 132
+    h = 156
     out = frame(h, t)
-    out.append(f'<text x="36" y="56" font-size="30" font-weight="700" '
+    out.append(f'<text x="36" y="58" font-size="34" font-weight="700" '
                f'fill="{t["text"]}">{esc(profile["name"])}'
-               f'<tspan fill="{t["muted"]}" font-size="19" font-weight="400">'
+               f'<tspan fill="{t["muted"]}" font-size="20" font-weight="400">'
                f'  @{esc(profile["handle"])}</tspan></text>')
-    tag = truncate(profile["tagline"], W - 72, 14)
-    out.append(f'<text x="36" y="88" font-size="14" fill="{t["muted"]}">'
+    out.append(f'<text x="36" y="92" font-size="16" font-weight="700" '
+               f'fill="{t["accent"]}">{esc(profile["roles"])}</text>')
+    tag = truncate(profile["tagline"], W - 72, 15)
+    out.append(f'<text x="36" y="120" font-size="15" fill="{t["muted"]}">'
                f'{esc(tag)}</text>')
-    out.append(f'<rect x="36" y="104" width="56" height="4" rx="2" '
+    out.append(f'<rect x="36" y="134" width="56" height="4" rx="2" '
                f'fill="{t["accent"]}"/>')
     out.append("</svg>")
     return "\n".join(out)
 
 
-def tile_stats(stats, gl_total, t):
-    h = 118
+def tile_stats(stats, oss_merged, t):
+    h = 210
     cells = [("Pull Requests", stats["prs"]), ("PRs Merged", stats["merged"]),
-             ("Issues", stats["issues"]), ("GitLab Events", gl_total)]
+             ("Issues", stats["issues"]),
+             ("OSS PRs Merged (others' repos)", oss_merged)]
     out = frame(h, t)
-    out.append(f'<text x="36" y="36" font-size="13" font-weight="700" '
+    out.append(f'<text x="36" y="40" font-size="14" font-weight="700" '
                f'fill="{t["accent"]}">ACTIVITY</text>')
-    cw = (W - 72) / 4
+    cw = (W - 72) / 2
     for i, (label, val) in enumerate(cells):
-        x = 36 + i * cw
-        out.append(f'<text x="{x:.0f}" y="76" font-size="26" font-weight="700" '
+        x = 36 + (i % 2) * cw
+        y = 92 + (i // 2) * 76
+        out.append(f'<text x="{x:.0f}" y="{y}" font-size="30" font-weight="700" '
                    f'fill="{t["text"]}">{val}</text>')
-        out.append(f'<text x="{x:.0f}" y="98" font-size="12" '
+        out.append(f'<text x="{x:.0f}" y="{y+24}" font-size="13" '
                    f'fill="{t["muted"]}">{label}</text>')
     out.append("</svg>")
     return "\n".join(out)
@@ -186,53 +242,87 @@ STATE_COLOR = {"merged": "#8250DF", "open": "#1A7F37", "closed": "#CF222E"}
 
 
 def tile_recent(items, t):
-    row_h = 34
-    h = 56 + row_h * 5 + 14
+    row_h = 48
+    h = 60 + row_h * 5 + 12
     out = frame(h, t)
-    out.append(f'<text x="36" y="38" font-size="13" font-weight="700" '
+    out.append(f'<text x="36" y="40" font-size="14" font-weight="700" '
                f'fill="{t["accent"]}">RECENT CONTRIBUTIONS</text>')
     for i, it in enumerate(items[:5]):
-        y = 56 + i * row_h + 14
+        y = 60 + i * row_h + 16
         src_color = t["gh"] if it["source"] == "GitHub" else t["gl"]
-        out.append(f'<circle cx="44" cy="{y-4}" r="5" '
+        out.append(f'<circle cx="44" cy="{y-5}" r="5" '
                    f'fill="{STATE_COLOR.get(it["state"], t["muted"])}"/>')
         badge = "GH" if it["source"] == "GitHub" else "GL"
-        out.append(f'<text x="58" y="{y}" font-size="11" font-weight="700" '
+        out.append(f'<text x="58" y="{y}" font-size="12" font-weight="700" '
                    f'fill="{src_color}">{badge}</text>')
-        out.append(f'<text x="86" y="{y}" font-size="11" '
+        out.append(f'<text x="88" y="{y}" font-size="12" '
                    f'fill="{t["muted"]}">{it["kind"]}</text>')
-        title = truncate(it["title"], 430, 13)
-        out.append(f'<text x="128" y="{y}" font-size="13" '
+        title = truncate(it["title"], W - 128 - 36, 14.5)
+        out.append(f'<text x="128" y="{y}" font-size="14.5" '
                    f'fill="{t["text"]}">{esc(title)}</text>')
-        repo = truncate(it["repo"], 190, 11)
-        out.append(f'<text x="{W-36}" y="{y}" font-size="11" '
-                   f'fill="{t["muted"]}" text-anchor="end">'
-                   f'{esc(repo)} · {it["date"]}</text>')
+        out.append(f'<text x="128" y="{y+20}" font-size="12" '
+                   f'fill="{t["muted"]}">'
+                   f'{esc(it["repo"])} · {it["date"]}</text>')
     if not items:
-        out.append(f'<text x="36" y="80" font-size="13" '
+        out.append(f'<text x="36" y="84" font-size="14" '
                    f'fill="{t["muted"]}">No recent public contributions</text>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+def tile_oss(repos, t):
+    row_h = 48
+    rows = repos[:5]
+    h = 60 + row_h * max(len(rows), 1) + 12
+    out = frame(h, t)
+    out.append(f'<text x="36" y="40" font-size="14" font-weight="700" '
+               f'fill="{t["accent"]}">OPEN SOURCE CONTRIBUTIONS</text>')
+    for i, r in enumerate(rows):
+        y = 60 + i * row_h + 16
+        out.append(f'<text x="36" y="{y}" font-size="15" font-weight="700" '
+                   f'fill="{t["text"]}">{esc(truncate(r["repo"], 430, 15))}'
+                   f'</text>')
+        counts = []
+        if r["prs"]:
+            counts.append(f'{r["prs"]} PRs merged')
+        if r["issues"]:
+            counts.append(f'{r["issues"]} issues')
+        out.append(f'<text x="{W-36}" y="{y}" font-size="12.5" '
+                   f'fill="{t["muted"]}" text-anchor="end">'
+                   f'{esc(" · ".join(counts))}</text>')
+        lt = r["latest"]
+        out.append(f'<circle cx="41" cy="{y+15}" r="4" '
+                   f'fill="{STATE_COLOR.get(lt["state"], t["muted"])}"/>')
+        latest = truncate(f'{lt["kind"]}: {lt["title"]}', W - 130 - 36, 13)
+        out.append(f'<text x="54" y="{y+20}" font-size="13" '
+                   f'fill="{t["muted"]}">{esc(latest)}</text>')
+        out.append(f'<text x="{W-36}" y="{y+20}" font-size="12" '
+                   f'fill="{t["muted"]}" text-anchor="end">{lt["date"]}</text>')
+    if not rows:
+        out.append(f'<text x="36" y="84" font-size="14" '
+                   f'fill="{t["muted"]}">No external contributions yet</text>')
     out.append("</svg>")
     return "\n".join(out)
 
 
 def tile_stack(profile, t):
     groups = profile["stack"]
-    h = 52 + len(groups) * 40 + 8
+    h = 56 + len(groups) * 44 + 8
     out = frame(h, t)
-    out.append(f'<text x="36" y="38" font-size="13" font-weight="700" '
+    out.append(f'<text x="36" y="40" font-size="14" font-weight="700" '
                f'fill="{t["accent"]}">TECH STACK</text>')
     for i, g in enumerate(groups):
-        y = 52 + i * 40 + 16
-        out.append(f'<text x="36" y="{y}" font-size="12" font-weight="700" '
+        y = 56 + i * 44 + 16
+        out.append(f'<text x="36" y="{y}" font-size="13" font-weight="700" '
                    f'fill="{t["muted"]}">{esc(g["group"])}</text>')
         x = 150.0
         for item in g["items"]:
-            wpx = text_width(item, 13) + 28
-            out.append(f'<rect x="{x:.0f}" y="{y-17}" width="{wpx:.0f}" '
-                       f'height="24" rx="12" fill="{t["chip"]}"/>')
+            wpx = text_width(item, 14) + 30
+            out.append(f'<rect x="{x:.0f}" y="{y-18}" width="{wpx:.0f}" '
+                       f'height="26" rx="13" fill="{t["chip"]}"/>')
             out.append(f'<circle cx="{x+13:.0f}" cy="{y-5}" r="3.5" '
                        f'fill="{t["accent"]}"/>')
-            out.append(f'<text x="{x+21:.0f}" y="{y}" font-size="13" '
+            out.append(f'<text x="{x+21:.0f}" y="{y}" font-size="14" '
                        f'fill="{t["text"]}">{esc(item)}</text>')
             x += wpx + 10
     out.append("</svg>")
@@ -243,6 +333,7 @@ def main():
     profile = json.loads((ROOT / "data/profile.json").read_text())
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     gh_items, stats = github_items(token)
+    oss_repos, oss_merged = github_oss(token)
     try:
         gl_items, gl_total = gitlab_items()
     except Exception as e:
@@ -253,8 +344,9 @@ def main():
     assets = ROOT / "assets"
     assets.mkdir(exist_ok=True)
     builders = {"hero": lambda t: tile_hero(profile, t),
-                "stats": lambda t: tile_stats(stats, gl_total, t),
+                "stats": lambda t: tile_stats(stats, oss_merged, t),
                 "recent": lambda t: tile_recent(recent, t),
+                "oss": lambda t: tile_oss(oss_repos, t),
                 "stack": lambda t: tile_stack(profile, t)}
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     for name, build in builders.items():
