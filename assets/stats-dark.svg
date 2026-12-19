@@ -13,5 +13,5 @@
 <text x="420" y="168" font-size="30" font-weight="700" font-family="'Space Mono',ui-monospace,Menlo,Consolas,monospace" fill="#FAFAF9">1</text>
 <text x="420" y="192" font-size="13" fill="#A3A3A3">OSS PRs Merged (others' repos)</text>
 <line x1="36" y1="206" x2="804" y2="206" stroke="#333333"/>
-<text x="36" y="230" font-size="13.5" font-family="'Space Mono',ui-monospace,Menlo,Consolas,monospace" fill="#A3A3A3">+ PRIVATE (content hidden): 1,366 PRs · 1,208 Issues</text>
+<text x="36" y="230" font-size="13.5" font-family="'Space Mono',ui-monospace,Menlo,Consolas,monospace" fill="#A3A3A3">+ PRIVATE (content hidden): 1,368 PRs · 1,211 Issues</text>
 </svg>
