@@ -20,13 +20,13 @@
 <text x="54" y="192" font-size="13" fill="#A3A3A3">Issue: Image preview: the top-right buttons sit under the title bar area and only their botto…</text>
 <text x="804" y="192" font-size="12" fill="#A3A3A3" text-anchor="end">2026-10-26</text>
 <text x="36" y="220" font-size="15" font-weight="700" fill="#FAFAF9">nesszer/Win-CodexBar</text>
-<text x="804" y="220" font-size="12.5" fill="#A3A3A3" text-anchor="end">3 issues</text>
-<circle cx="41" cy="235" r="4" fill="#CF222E"/>
-<text x="54" y="240" font-size="13" fill="#A3A3A3">Issue: [Bug]: Console (PowerShell) window flashes briefly every ~5 minutes from Antigravity p…</text>
-<text x="804" y="240" font-size="12" fill="#A3A3A3" text-anchor="end">2026-11-25</text>
-<text x="36" y="268" font-size="15" font-weight="700" fill="#FAFAF9">MaryCache/tsuzuri</text>
+<text x="804" y="220" font-size="12.5" fill="#A3A3A3" text-anchor="end">4 issues</text>
+<circle cx="41" cy="235" r="4" fill="#1A7F37"/>
+<text x="54" y="240" font-size="13" fill="#A3A3A3">Issue: [Bug]: Tray panel extends beyond the monitor work area onto the monitor above (vertica…</text>
+<text x="804" y="240" font-size="12" fill="#A3A3A3" text-anchor="end">2026-12-20</text>
+<text x="36" y="268" font-size="15" font-weight="700" fill="#FAFAF9">tianma-if/edgeever</text>
 <text x="804" y="268" font-size="12.5" fill="#A3A3A3" text-anchor="end">2 issues</text>
 <circle cx="41" cy="283" r="4" fill="#CF222E"/>
-<text x="54" y="288" font-size="13" fill="#A3A3A3">Issue: LaTeX の原稿を扱うための書き出しの相談（コメント行を囲まずに書き出したい）</text>
-<text x="804" y="288" font-size="12" fill="#A3A3A3" text-anchor="end">2026-11-25</text>
+<text x="54" y="288" font-size="13" fill="#A3A3A3">Issue: [Feature] Markdown import: skip files with invalid frontmatter instead of aborting the…</text>
+<text x="804" y="288" font-size="12" fill="#A3A3A3" text-anchor="end">2026-12-20</text>
 </svg>

@@ -7,26 +7,26 @@
 <circle cx="44" cy="71" r="5" fill="#8250DF"/>
 <text x="58" y="76" font-size="12" font-weight="700" fill="#111111">GH</text>
 <text x="88" y="76" font-size="12" fill="#6B7280">PR</text>
-<text x="128" y="76" font-size="14.5" fill="#111111">feat(profile): SELECTED WORK・グラフ・半幅タイルを追加する</text>
-<text x="128" y="96" font-size="12" fill="#6B7280">Hyd3-14/Hyd3-14 · 2026-12-18</text>
-<circle cx="44" cy="119" r="5" fill="#8250DF"/>
+<text x="128" y="76" font-size="14.5" fill="#111111">feat(lean-pr): チェッカーにArtifact行と見出しの検査を追加し原典側と揃える</text>
+<text x="128" y="96" font-size="12" fill="#6B7280">Hyd3-14/skills · 2026-12-20</text>
+<circle cx="44" cy="119" r="5" fill="#CF222E"/>
 <text x="58" y="124" font-size="12" font-weight="700" fill="#111111">GH</text>
-<text x="88" y="124" font-size="12" fill="#6B7280">PR</text>
-<text x="128" y="124" font-size="14.5" fill="#111111">chore(profile): Private件数の取得元をActionsログへ出す</text>
-<text x="128" y="144" font-size="12" fill="#6B7280">Hyd3-14/Hyd3-14 · 2026-12-18</text>
-<circle cx="44" cy="167" r="5" fill="#8250DF"/>
+<text x="88" y="124" font-size="12" fill="#6B7280">Issue</text>
+<text x="128" y="124" font-size="14.5" fill="#111111">[Feature] Markdown import: skip files with invalid frontmatter instead of aborting …</text>
+<text x="128" y="144" font-size="12" fill="#6B7280">tianma-if/edgeever · 2026-12-20</text>
+<circle cx="44" cy="167" r="5" fill="#CF222E"/>
 <text x="58" y="172" font-size="12" font-weight="700" fill="#111111">GH</text>
-<text x="88" y="172" font-size="12" fill="#6B7280">PR</text>
-<text x="128" y="172" font-size="14.5" fill="#111111">feat(profile): SVGタイルの自動生成プロトタイプを追加する</text>
-<text x="128" y="192" font-size="12" fill="#6B7280">Hyd3-14/Hyd3-14 · 2026-12-18</text>
+<text x="88" y="172" font-size="12" fill="#6B7280">Issue</text>
+<text x="128" y="172" font-size="14.5" fill="#111111">[Bug] Markdown import fails with 500 when the imported folder contains an 'inbox' f…</text>
+<text x="128" y="192" font-size="12" fill="#6B7280">tianma-if/edgeever · 2026-12-20</text>
 <circle cx="44" cy="215" r="5" fill="#1A7F37"/>
 <text x="58" y="220" font-size="12" font-weight="700" fill="#111111">GH</text>
-<text x="88" y="220" font-size="12" fill="#6B7280">PR</text>
-<text x="128" y="220" font-size="14.5" fill="#111111">feat(repo-issue-create): 汎用Issue起票ラッパーSkillを追加する</text>
-<text x="128" y="240" font-size="12" fill="#6B7280">Hyd3-14/skills · 2026-12-17</text>
-<circle cx="44" cy="263" r="5" fill="#1A7F37"/>
+<text x="88" y="220" font-size="12" fill="#6B7280">Issue</text>
+<text x="128" y="220" font-size="14.5" fill="#111111">[Bug]: Tray panel extends beyond the monitor work area onto the monitor above (vert…</text>
+<text x="128" y="240" font-size="12" fill="#6B7280">nesszer/Win-CodexBar · 2026-12-20</text>
+<circle cx="44" cy="263" r="5" fill="#8250DF"/>
 <text x="58" y="268" font-size="12" font-weight="700" fill="#111111">GH</text>
 <text x="88" y="268" font-size="12" fill="#6B7280">PR</text>
-<text x="128" y="268" font-size="14.5" fill="#111111">feat(ci): PR・Issueテンプレ検査CIを追加する</text>
-<text x="128" y="288" font-size="12" fill="#6B7280">Hyd3-14/repo-template · 2026-12-17</text>
+<text x="128" y="268" font-size="14.5" fill="#111111">feat(profile): SELECTED WORK・グラフ・半幅タイルを追加する</text>
+<text x="128" y="288" font-size="12" fill="#6B7280">Hyd3-14/Hyd3-14 · 2026-12-18</text>
 </svg>
