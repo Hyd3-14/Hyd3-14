@@ -4,14 +4,14 @@
 <rect x="1" y="239" width="838" height="6" fill="url(#hz)" opacity="0.9"/>
 <path d="M1 18 V4 Q1 1 4 1 H18" fill="none" stroke="#B8860B" stroke-width="3"/>
 <text x="36" y="40" font-size="13.5" font-weight="700" letter-spacing="2.5" font-family="'Space Mono',ui-monospace,Menlo,Consolas,monospace" fill="#B8860B">// PUBLIC ACTIVITY</text>
-<text x="36" y="92" font-size="30" font-weight="700" font-family="'Space Mono',ui-monospace,Menlo,Consolas,monospace" fill="#111111">102</text>
+<text x="36" y="92" font-size="30" font-weight="700" font-family="'Space Mono',ui-monospace,Menlo,Consolas,monospace" fill="#111111">103</text>
 <text x="36" y="116" font-size="13" fill="#6B7280">Pull Requests</text>
-<text x="420" y="92" font-size="30" font-weight="700" font-family="'Space Mono',ui-monospace,Menlo,Consolas,monospace" fill="#111111">82</text>
+<text x="420" y="92" font-size="30" font-weight="700" font-family="'Space Mono',ui-monospace,Menlo,Consolas,monospace" fill="#111111">83</text>
 <text x="420" y="116" font-size="13" fill="#6B7280">PRs Merged</text>
-<text x="36" y="168" font-size="30" font-weight="700" font-family="'Space Mono',ui-monospace,Menlo,Consolas,monospace" fill="#111111">72</text>
+<text x="36" y="168" font-size="30" font-weight="700" font-family="'Space Mono',ui-monospace,Menlo,Consolas,monospace" fill="#111111">73</text>
 <text x="36" y="192" font-size="13" fill="#6B7280">Issues</text>
 <text x="420" y="168" font-size="30" font-weight="700" font-family="'Space Mono',ui-monospace,Menlo,Consolas,monospace" fill="#111111">1</text>
 <text x="420" y="192" font-size="13" fill="#6B7280">OSS PRs Merged (others' repos)</text>
 <line x1="36" y1="206" x2="804" y2="206" stroke="#D6D3D1"/>
-<text x="36" y="230" font-size="13.5" font-family="'Space Mono',ui-monospace,Menlo,Consolas,monospace" fill="#6B7280">+ PRIVATE (content hidden): 1,400 PRs · 1,220 Issues</text>
+<text x="36" y="230" font-size="13.5" font-family="'Space Mono',ui-monospace,Menlo,Consolas,monospace" fill="#6B7280">+ PRIVATE (content hidden): 1,407 PRs · 1,235 Issues</text>
 </svg>
