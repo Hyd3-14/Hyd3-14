@@ -4,29 +4,29 @@
 <rect x="1" y="305" width="838" height="6" fill="url(#hz)" opacity="0.9"/>
 <path d="M1 18 V4 Q1 1 4 1 H18" fill="none" stroke="#B8860B" stroke-width="3"/>
 <text x="36" y="40" font-size="13.5" font-weight="700" letter-spacing="2.5" font-family="'Space Mono',ui-monospace,Menlo,Consolas,monospace" fill="#B8860B">// RECENT CONTRIBUTIONS</text>
-<circle cx="44" cy="71" r="5" fill="#8250DF"/>
+<circle cx="44" cy="71" r="5" fill="#1A7F37"/>
 <text x="58" y="76" font-size="12" font-weight="700" fill="#111111">GH</text>
 <text x="88" y="76" font-size="12" fill="#6B7280">PR</text>
-<text x="128" y="76" font-size="14.5" fill="#111111">feat(scripts): repo-pr-screenshotsで変更前後の画像ペアを既定で必須化</text>
-<text x="128" y="96" font-size="12" fill="#6B7280">Hyd3-14/repo-template · 2026-12-26</text>
+<text x="128" y="76" font-size="14.5" fill="#111111">feat(github): Issue Formを共通6種へ揃えPRテンプレートをciと一致させる</text>
+<text x="128" y="96" font-size="12" fill="#6B7280">Hyd3-14/.github · 2026-12-28</text>
 <circle cx="44" cy="119" r="5" fill="#8250DF"/>
 <text x="58" y="124" font-size="12" font-weight="700" fill="#111111">GH</text>
 <text x="88" y="124" font-size="12" fill="#6B7280">PR</text>
-<text x="128" y="124" font-size="14.5" fill="#111111">chore(ci): PR・Issue本文検査をHyd3-14/ciのreusable workflowへ切り替える</text>
-<text x="128" y="144" font-size="12" fill="#6B7280">Hyd3-14/repo-template · 2026-12-25</text>
+<text x="128" y="124" font-size="14.5" fill="#111111">feat(ci): PRファイルツリーの罫線必須化と実差分ファイル網羅検査を追加する</text>
+<text x="128" y="144" font-size="12" fill="#6B7280">Hyd3-14/ci · 2026-12-27</text>
 <circle cx="44" cy="167" r="5" fill="#8250DF"/>
 <text x="58" y="172" font-size="12" font-weight="700" fill="#111111">GH</text>
 <text x="88" y="172" font-size="12" fill="#6B7280">PR</text>
-<text x="128" y="172" font-size="14.5" fill="#111111">feat(ci): PR・Issue本文検査のReusable Workflowsを追加する</text>
-<text x="128" y="192" font-size="12" fill="#6B7280">Hyd3-14/ci · 2026-12-25</text>
+<text x="128" y="172" font-size="14.5" fill="#111111">chore(template): 共有CI v1.4.0へ更新し重複PR/Issueスクリプト・テンプレートを撤去</text>
+<text x="128" y="192" font-size="12" fill="#6B7280">Hyd3-14/repo-template · 2026-12-27</text>
 <circle cx="44" cy="215" r="5" fill="#8250DF"/>
 <text x="58" y="220" font-size="12" font-weight="700" fill="#111111">GH</text>
 <text x="88" y="220" font-size="12" fill="#6B7280">PR</text>
-<text x="128" y="220" font-size="14.5" fill="#111111">feat(pr): PR本文の画面の変更節を廃止しPR Artifactsギャラリー公開スクリプトを追加する</text>
-<text x="128" y="240" font-size="12" fill="#6B7280">Hyd3-14/repo-template · 2026-12-24</text>
+<text x="128" y="220" font-size="14.5" fill="#111111">feat(ci): pr-writing-checkとpr-tree-checkへ公開OSS向けonly_actorフィルタを追加</text>
+<text x="128" y="240" font-size="12" fill="#6B7280">Hyd3-14/ci · 2026-12-27</text>
 <circle cx="44" cy="263" r="5" fill="#8250DF"/>
 <text x="58" y="268" font-size="12" font-weight="700" fill="#111111">GH</text>
 <text x="88" y="268" font-size="12" fill="#6B7280">PR</text>
-<text x="128" y="268" font-size="14.5" fill="#111111">feat(ci): Issue・PR作成支援スクリプトと書式逸脱検知linter・CIを追加する</text>
-<text x="128" y="288" font-size="12" fill="#6B7280">Hyd3-14/repo-template · 2026-12-23</text>
+<text x="128" y="268" font-size="14.5" fill="#111111">feat(scripts): repo-pr-screenshotsで変更前後の画像ペアを既定で必須化</text>
+<text x="128" y="288" font-size="12" fill="#6B7280">Hyd3-14/repo-template · 2026-12-26</text>
 </svg>
